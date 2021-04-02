@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.RoleMenuMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.RoleMenu" >
+    <result column="role_id" property="roleId" jdbcType="VARCHAR" />
+    <result column="menu_id" property="menuId" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+  </resultMap>
+  <select id="queryRoleMenuListByRoleId" resultMap="BaseResultMap">
+  	select role_id,yz_role_menu.menu_id,yz_menu.`name` from yz_role_menu
+	LEFT JOIN yz_menu ON yz_menu.menu_id = yz_role_menu.menu_id
+	where role_id = #{roleId,jdbcType=VARCHAR}
+  </select>
+  
+  <insert id="insert" parameterType="com.baoming.sys.domain.RoleMenu" >
+    insert into yz_role_menu (role_id, menu_id)
+    values (#{roleId,jdbcType=VARCHAR}, #{menuId,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.RoleMenu" >
+    insert into yz_role_menu
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="roleId != null" >
+        role_id,
+      </if>
+      <if test="menuId != null" >
+        menu_id,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="roleId != null" >
+        #{roleId,jdbcType=VARCHAR},
+      </if>
+      <if test="menuId != null" >
+        #{menuId,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <delete id="deleteByMenuId" parameterType="java.lang.String" >
+    delete from yz_role_menu
+    where menu_id = #{menuId,jdbcType=VARCHAR}
+  </delete>
+  <delete id="deleteByRoleId" parameterType="java.lang.String">
+  	delete from yz_role_menu
+    where role_id = #{roleId,jdbcType=VARCHAR}
+  </delete>
+</mapper>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.ExcelLogMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.ExcelLog" >
+    <id column="excel_log_id" property="excelLogId" jdbcType="VARCHAR" />
+    <result column="excel_header" property="excelHeader" jdbcType="VARCHAR" />
+    <result column="excel_sql" property="excelSql" jdbcType="VARCHAR" />
+    <result column="excel_menu" property="excelMenu" jdbcType="VARCHAR" />
+    <result column="menuName" property="menuName" jdbcType="VARCHAR" />
+    <result column="excel_parameters" property="excelParameters" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    excel_log_id, excel_header, excel_sql, excel_menu, excel_parameters
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from yz_excel_log
+    where excel_log_id = #{excelLogId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from yz_excel_log
+    where excel_log_id = #{excelLogId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.baoming.sys.domain.ExcelLog" >
+    insert into yz_excel_log (excel_log_id, excel_header, excel_sql, 
+      excel_menu, excel_parameters)
+    values (#{excelLogId,jdbcType=VARCHAR}, #{excelHeader,jdbcType=VARCHAR}, #{excelSql,jdbcType=VARCHAR}, 
+      #{excelMenu,jdbcType=VARCHAR}, #{excelParameters,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.ExcelLog" >
+    insert into yz_excel_log
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="excelLogId != null" >
+        excel_log_id,
+      </if>
+      <if test="excelHeader != null" >
+        excel_header,
+      </if>
+      <if test="excelSql != null" >
+        excel_sql,
+      </if>
+      <if test="excelMenu != null" >
+        excel_menu,
+      </if>
+      <if test="excelParameters != null" >
+        excel_parameters,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="excelLogId != null" >
+        #{excelLogId,jdbcType=VARCHAR},
+      </if>
+      <if test="excelHeader != null" >
+        #{excelHeader,jdbcType=VARCHAR},
+      </if>
+      <if test="excelSql != null" >
+        #{excelSql,jdbcType=VARCHAR},
+      </if>
+      <if test="excelMenu != null" >
+        #{excelMenu,jdbcType=VARCHAR},
+      </if>
+      <if test="excelParameters != null" >
+        #{excelParameters,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.baoming.sys.domain.ExcelLog" >
+    update yz_excel_log
+    <set >
+      <if test="excelHeader != null" >
+        excel_header = #{excelHeader,jdbcType=VARCHAR},
+      </if>
+      <if test="excelSql != null" >
+        excel_sql = #{excelSql,jdbcType=VARCHAR},
+      </if>
+      <if test="excelMenu != null" >
+        excel_menu = #{excelMenu,jdbcType=VARCHAR},
+      </if>
+      <if test="excelParameters != null" >
+        excel_parameters = #{excelParameters,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where excel_log_id = #{excelLogId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.baoming.sys.domain.ExcelLog" >
+    update yz_excel_log
+    set excel_header = #{excelHeader,jdbcType=VARCHAR},
+      excel_sql = #{excelSql,jdbcType=VARCHAR},
+      excel_menu = #{excelMenu,jdbcType=VARCHAR},
+      excel_parameters = #{excelParameters,jdbcType=VARCHAR}
+    where excel_log_id = #{excelLogId,jdbcType=VARCHAR}
+  </update>
+
+  <select id="queryExcelList" resultMap="BaseResultMap">
+    SELECT log.* ,me.`name` as menuName
+    FROM yz_excel_log log
+    LEFT JOIN yz_menu me ON me.`menu_id`=log.`excel_menu`
+    ORDER BY excel_log_id DESC
+    <if test="offset != null and limit != null">
+      limit #{offset}, #{limit}
+    </if>
+  </select>
+</mapper>

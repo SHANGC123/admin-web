@@ -1,0 +1,122 @@
+/*login s*/
+.login-body{background: #f9f9f9;}
+.login_header {
+	padding: 40px 20px;
+	background-color: white;
+	font-size: 24px;
+	color: #333;
+	letter-spacing: 2px;
+}
+.login_header img,.login_header span{
+	display: inline-block;
+	vertical-align: middle;
+}
+.login_header img{
+	margin-right: 10px;
+}
+.login_footer {
+	/*position: fixed;*/
+	bottom: 0;
+	width: 100%;
+	/*line-height: 36px;*/
+	/*height: 36px;*/
+	height: 60px;
+	margin-top: -60px;
+	color: #979797;
+	text-align: center;
+}
+
+.form-signin {
+	    max-width: 460px;
+	    height: 315px;
+	    margin:126px auto 0;
+	   width: 100%;
+	    border-radius: 5px;
+	    position: absolute;
+	    top: 0;
+	    right: 0;
+	}
+@media (max-width: 992px) {
+
+	.form-signin {
+		margin-top: 60px;
+		width:90%;
+		position: absolute;
+	    top: 0;
+	    right: 0;
+	    left: 0;
+	    bottom: 0;
+	    margin: auto;
+	    height: 315px;
+	    background: #eceded;
+	}
+}
+@media (max-width: 480px) {
+	html {
+		height: 100%;
+	}
+}
+.login_cont{
+	background: #4d5765;
+	height: 570px;
+	position: relative;
+	overflow: hidden;
+	background: url(../img/login/loginbg.png) no-repeat #4d5765;
+	background-size: 100% 100%;
+}
+.lc_img{
+	position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+
+}
+
+.form-signin a.lc_tab{
+	color: #666666;
+}
+.form-signin a.lc_tab:hover{
+	color: #447ed9;
+}
+.posr{position: relative;}
+.btnlogin{background: #447ed9;color: #fff;margin-top: 30px;}
+.btnlogin:hover{color: #fff;background: #3f75ca;}
+.input-group-addon{background: #447ed9;border: none;}
+.input-group-addon:hover{background: #3f75ca;}
+.logincheck{margin-bottom: 15px;}
+.logincheck .checkbox-inline{padding-left: 0;}
+.logincheck .checkbox-inline input[type="checkbox"]{margin-left: 0;
+	margin-right: 5px;}
+.form-signin a.getcode{color: #fff;}
+.form-signin input[type="text"], .form-signin input[type="password"]{font-size: 16px;color: #333;}
+.form-signin .form-control{padding: 12px;}
+.logincode{
+	margin: 180px auto 0;
+    float: left;
+    margin-left: 5%;
+   
+}
+.logincode-r a{color: #fff;
+    display: block;
+    border-radius: 50px;
+    border: 1px solid #fff;
+    background: transparent;
+    cursor: pointer;
+    font-size: 24px;
+    padding: 0 30px;
+    text-align: center;
+    padding-left: 64px;
+    height: 48px;
+    line-height: 48px;}
+.logincode-r a.applea{background: url(../img/login/apple.png) no-repeat 30px center;margin-bottom: 35px;}
+.logincode-r a.applea:hover{background: url(../img/login/applehover.png) no-repeat #fff 30px center;color: #000;}
+.logincode-r a.androida{background: url(../img/login/andro.png) no-repeat 30px center;}
+.logincode-r a.androida:hover{background: url(../img/login/androhover.png) no-repeat #fff 30px center;color: #000;}
+.logincode-r{float: right;margin-left:60px;margin-top: 25px;}
+.login-wrap{padding: 30px 40px;}
+.login-tips{
+	text-align: center;
+	color: red;
+	margin: 8px 0 10px;}

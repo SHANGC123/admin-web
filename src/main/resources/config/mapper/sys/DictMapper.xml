@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.DictMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.Dict" >
+    <id column="dict_id" property="dictId" jdbcType="VARCHAR" />
+    <result column="dc_id" property="dcId" jdbcType="VARCHAR" />
+    <result column="dcName" property="dcName" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="is_sys" property="isSys" jdbcType="INTEGER" />
+    <result column="added_time" property="addedTime" jdbcType="TIMESTAMP" />
+    <result column="val" property="val" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    d.dict_id, d.dc_id, d.name, d.is_sys, d.added_time,dc.name dcName, d.val
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from yz_dict d inner join yz_dict_category dc on d.dc_id = dc.dc_id
+    where dict_id = #{dictId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from yz_dict
+    where dict_id = #{dictId,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.baoming.sys.domain.Dict" >
+  insert into yz_dict (dict_id, dc_id, name,
+      is_sys, added_time, val
+      )
+    values (#{dictId,jdbcType=VARCHAR}, #{dcId,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR},
+      #{isSys,jdbcType=INTEGER}, #{addedTime,jdbcType=TIMESTAMP}, #{val,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.Dict" >
+    insert into yz_dict
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="dictId != null" >
+        dict_id,
+      </if>
+      <if test="dcId != null" >
+        dc_id,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="isSys != null" >
+        is_sys,
+      </if>
+      <if test="addedTime != null" >
+        added_time,
+      </if>
+      <if test="val != null" >
+        val,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="dictId != null" >
+        #{dictId,jdbcType=VARCHAR},
+      </if>
+      <if test="dcId != null" >
+        #{dcId,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="isSys != null" >
+        #{isSys,jdbcType=INTEGER},
+      </if>
+      <if test="addedTime != null" >
+        #{addedTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="val != null" >
+        #{val,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.baoming.sys.domain.Dict" >
+    update yz_dict
+    <set >
+      <if test="dcId != null" >
+        dc_id = #{dcId,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="isSys != null" >
+        is_sys = #{isSys,jdbcType=INTEGER},
+      </if>
+      <if test="addedTime != null" >
+        added_time = #{addedTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="val != null" >
+        val = #{val,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where dict_id = #{dictId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.baoming.sys.domain.Dict" >
+    update yz_dict
+    set dc_id = #{dcId,jdbcType=VARCHAR},
+      name = #{name,jdbcType=VARCHAR},
+      is_sys = #{isSys,jdbcType=INTEGER},
+      added_time = #{addedTime,jdbcType=TIMESTAMP},
+      val = #{val,jdbcType=VARCHAR}
+    where dict_id = #{dictId,jdbcType=VARCHAR}
+  </update>
+
+  <select id="selectDictForPage" resultMap="BaseResultMap">
+    SELECT d.*,dc.name dcName  FROM yz_dict d inner join yz_dict_category dc on d.dc_id = dc.dc_id
+    <if test="offset != null and limit != null ">
+      limit #{offset}, #{limit}
+    </if>
+  </select>
+</mapper>

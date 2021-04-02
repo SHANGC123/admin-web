@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.DictItemMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.DictItem" >
+    <id column="dict_item_id" property="dictItemId" jdbcType="VARCHAR" />
+    <result column="dict_id" property="dictId" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="dictName" property="dictName" jdbcType="VARCHAR" />
+    <result column="group_name" property="groupName" jdbcType="VARCHAR" />
+    <result column="val" property="val" jdbcType="VARCHAR" />
+    <result column="display_order" property="displayOrder" jdbcType="INTEGER" />
+    <result column="disabled" property="disabled" jdbcType="INTEGER" />
+    <result column="dsc" property="dsc" jdbcType="VARCHAR" />
+    <result column="create_manager_id" property="createManagerId" jdbcType="CHAR" />
+    <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+    <result column="item_type_of" property="itemTypeOf" jdbcType="VARCHAR"/>
+    <result column="itemVal" property="itemVal" jdbcType="VARCHAR"/>
+  </resultMap>
+  <sql id="Base_Column_List" >
+    d.dict_item_id, d.dict_id, d.name, d.group_name, d.val, d.display_order, d.disabled, d.dsc, d.create_manager_id,
+    d.create_time,dc.name dictName,d.item_type_of
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />,dc.val itemVal
+    from yz_dict_item d inner join yz_dict dc on d.dict_id = dc.dict_id
+    where dict_item_id = #{dictItemId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from yz_dict_item
+    where dict_item_id = #{dictItemId,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.baoming.sys.domain.DictItem" >
+    insert into yz_dict_item (dict_item_id, dict_id, name, 
+      group_name, val, display_order, 
+      disabled, dsc, create_manager_id, 
+      create_time,item_type_of)
+    values (#{dictItemId,jdbcType=CHAR}, #{dictId,jdbcType=CHAR}, #{name,jdbcType=VARCHAR}, 
+      #{groupName,jdbcType=VARCHAR}, #{val,jdbcType=VARCHAR}, #{displayOrder,jdbcType=INTEGER}, 
+      #{disabled,jdbcType=INTEGER}, #{dsc,jdbcType=VARCHAR}, #{createManagerId,jdbcType=CHAR}, 
+      #{createTime,jdbcType=TIMESTAMP},#{itemTypeOf,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.DictItem" >
+    insert into yz_dict_item
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="dictItemId != null" >
+        dict_item_id,
+      </if>
+      <if test="dictId != null" >
+        dict_id,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="groupName != null" >
+        group_name,
+      </if>
+      <if test="val != null" >
+        val,
+      </if>
+      <if test="displayOrder != null" >
+        display_order,
+      </if>
+      <if test="disabled != null" >
+        disabled,
+      </if>
+      <if test="dsc != null" >
+        dsc,
+      </if>
+      <if test="createManagerId != null" >
+        create_manager_id,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="itemTypeOf != null" >
+        item_type_of,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="dictItemId != null" >
+        #{dictItemId,jdbcType=CHAR},
+      </if>
+      <if test="dictId != null" >
+        #{dictId,jdbcType=CHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null" >
+        #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="val != null" >
+        #{val,jdbcType=VARCHAR},
+      </if>
+      <if test="displayOrder != null" >
+        #{displayOrder,jdbcType=INTEGER},
+      </if>
+      <if test="disabled != null" >
+        #{disabled,jdbcType=INTEGER},
+      </if>
+      <if test="dsc != null" >
+        #{dsc,jdbcType=VARCHAR},
+      </if>
+      <if test="createManagerId != null" >
+        #{createManagerId,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="itemTypeOf != null" >
+        #{itemTypeOf,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.baoming.sys.domain.DictItem" >
+    update yz_dict_item
+    <set >
+      <if test="dictId != null" >
+        dict_id = #{dictId,jdbcType=CHAR},
+      </if>
+      <if test="name != null" >
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="groupName != null" >
+        group_name = #{groupName,jdbcType=VARCHAR},
+      </if>
+      <if test="val != null" >
+        val = #{val,jdbcType=VARCHAR},
+      </if>
+      <if test="displayOrder != null" >
+        display_order = #{displayOrder,jdbcType=INTEGER},
+      </if>
+      <if test="disabled != null" >
+        disabled = #{disabled,jdbcType=INTEGER},
+      </if>
+      <if test="dsc != null" >
+        dsc = #{dsc,jdbcType=VARCHAR},
+      </if>
+      <if test="createManagerId != null" >
+        create_manager_id = #{createManagerId,jdbcType=CHAR},
+      </if>
+      <if test="createTime != null" >
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="itemTypeOf != null" >
+        item_type_of = #{itemTypeOf,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where dict_item_id = #{dictItemId,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.baoming.sys.domain.DictItem" >
+    update yz_dict_item
+    set dict_id = #{dictId,jdbcType=CHAR},
+      name = #{name,jdbcType=VARCHAR},
+      group_name = #{groupName,jdbcType=VARCHAR},
+      val = #{val,jdbcType=VARCHAR},
+      display_order = #{displayOrder,jdbcType=INTEGER},
+      disabled = #{disabled,jdbcType=INTEGER},
+      dsc = #{dsc,jdbcType=VARCHAR},
+      create_manager_id = #{createManagerId,jdbcType=CHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      item_type_of = #{itemTypeOf,jdbcType=VARCHAR}
+    where dict_item_id = #{dictItemId,jdbcType=CHAR}
+  </update>
+
+  <select id="selectDictItemForPage" resultMap="BaseResultMap">
+    SELECT d.*,dc.name dictName  FROM yz_dict_item d inner join yz_dict dc on d.dict_id = dc.dict_id
+    where 1=1
+    <if test="dId != null and dId != ''">
+      and d.dict_id = #{dId}
+    </if>
+    <if test="name != null and name !='' ">
+      and d.name like CONCAT('%',CONCAT(#{name},'%'))
+    </if>
+    <if test="itemVal != null and itemVal !='' ">
+      and dc.val =#{itemVal}
+    </if>
+    order by display_order desc
+    <if test="offset != null and limit != null ">
+      limit #{offset}, #{limit}
+    </if>
+  </select>
+
+  <select id="queryDictItemListByVal" resultType="java.util.Map" >
+    select
+    d.dict_item_id AS dictItemId,
+    d.name AS  dictItemName,
+    d.val as val,
+    d.item_type_of
+    from yz_dict_item d inner join yz_dict dc on d.dict_id = dc.dict_id
+    where  d.disabled=1 and dc.val = #{val}
+  </select>
+  
+  
+  <select id="getBrandTypeList" parameterType="string" resultMap="BaseResultMap">
+    select * from yz_dict_item where item_type_of = #{goodsTypeId)}
+  </select>
+  
+</mapper>

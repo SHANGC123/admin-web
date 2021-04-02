@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.MenuMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.Menu" >
+    <id column="menu_id" property="menuId" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="parent_id" property="parentId" jdbcType="VARCHAR" />
+    <result column="url" property="url" jdbcType="VARCHAR" />
+    <result column="type" property="type" jdbcType="INTEGER" />
+    <result column="perms" property="perms" jdbcType="VARCHAR" />
+    <result column="display_order" property="displayOrder" jdbcType="INTEGER" />
+    <result column="icon" property="icon" jdbcType="VARCHAR" />
+    <result column="subNum" property="subNum" jdbcType="INTEGER" />
+    <result column="parentName" property="parentName" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    menu_id, name, parent_id, url, type, perms, display_order, icon
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from yz_menu
+    where menu_id = #{menuId,jdbcType=VARCHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from yz_menu
+    where menu_id = #{menuId,jdbcType=VARCHAR}
+  </delete>
+  <select id="queryMenuList" resultMap="BaseResultMap">
+  	select * from yz_menu
+  </select>
+  <insert id="insert" parameterType="com.baoming.sys.domain.Menu" >
+    insert into yz_menu (menu_id, name, parent_id, 
+      url, type, perms, display_order, 
+      icon,create_time)
+    values (#{menuId,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{parentId,jdbcType=VARCHAR}, 
+      #{url,jdbcType=VARCHAR}, #{type,jdbcType=INTEGER}, #{perms,jdbcType=VARCHAR}, #{displayOrder,jdbcType=INTEGER}, 
+      #{icon,jdbcType=VARCHAR},#{createTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.Menu" >
+    insert into yz_menu
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="menuId != null" >
+        menu_id,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="parentId != null" >
+        parent_id,
+      </if>
+      <if test="url != null" >
+        url,
+      </if>
+      <if test="type != null" >
+        type,
+      </if>
+      <if test="perms != null" >
+        perms,
+      </if>
+      <if test="displayOrder != null" >
+        display_order,
+      </if>
+      <if test="icon != null" >
+        icon,
+      </if>
+      <if test="createTime != null">
+        create_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="menuId != null" >
+        #{menuId,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="parentId != null" >
+        #{parentId,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null" >
+        #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        #{type,jdbcType=INTEGER},
+      </if>
+      <if test="perms != null" >
+        #{perms,jdbcType=VARCHAR},
+      </if>
+      <if test="displayOrder != null" >
+        #{displayOrder,jdbcType=INTEGER},
+      </if>
+      <if test="icon != null" >
+        #{icon,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.baoming.sys.domain.Menu" >
+    update yz_menu
+    <set >
+      <if test="name != null" >
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="parentId != null" >
+        parent_id = #{parentId,jdbcType=VARCHAR},
+      </if>
+      <if test="url != null" >
+        url = #{url,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        type = #{type,jdbcType=INTEGER},
+      </if>
+      <if test="perms != null" >
+        perms = #{perms,jdbcType=VARCHAR},
+      </if>
+      <if test="displayOrder != null" >
+        display_order = #{displayOrder,jdbcType=INTEGER},
+      </if>
+      <if test="icon != null" >
+        icon = #{icon,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where menu_id = #{menuId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.baoming.sys.domain.Menu" >
+    update yz_menu
+    set name = #{name,jdbcType=VARCHAR},
+      parent_id = #{parentId,jdbcType=VARCHAR},
+      url = #{url,jdbcType=VARCHAR},
+      type = #{type,jdbcType=INTEGER},
+      perms = #{perms,jdbcType=VARCHAR},
+      display_order = #{displayOrder,jdbcType=INTEGER},
+      icon = #{icon,jdbcType=VARCHAR}
+    where menu_id = #{menuId,jdbcType=VARCHAR}
+  </update>
+
+  <select id="selectMenuListByParentId" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    SELECT m.*, ( SELECT COUNT(1) FROM yz_menu u WHERE u.parent_id = m.menu_id ) AS subNum FROM yz_menu m LEFT JOIN `yz_role_menu` rm ON rm.`menu_id` = m.`menu_id` LEFT JOIN `yz_manager` r ON r.`role_id` = rm.`role_id`
+    WHERE r.`manager_id` = #{managerId}  AND m.type=1 AND m.parent_id =#{parentId} ORDER BY display_order ASC,m.menu_id ASC
+  </select>
+
+  <!-- 通过用户Id 查询对应菜单 -->
+  <select id="selectMenuByManagerId" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    SELECT m.*, ( SELECT COUNT(1) FROM yz_menu u WHERE u.parent_id = m.menu_id ) AS subNum FROM yz_menu m LEFT JOIN `yz_role_menu` rm ON rm.`menu_id` = m.`menu_id` LEFT JOIN `yz_manager` r ON r.`role_id` = rm.`role_id`
+    WHERE r.`manager_id` = #{managerId}  AND m.parent_id = #{parentId} order by display_order
+  </select>
+
+  <select id="selectMenuForPage" resultMap="BaseResultMap">
+    SELECT m.* ,IF(m.`parent_id` != '0',(SELECT w.name  FROM yz_menu w WHERE w.menu_id=m.`parent_id`),'------') AS parentName FROM yz_menu m  ORDER BY parent_id, display_order ,type
+    <if test="offset != null and limit != null ">
+      limit #{offset}, #{limit}
+    </if>
+  </select>
+
+  <select id="selectLastMenuId" resultType="java.lang.String">
+    SELECT menu_id FROM yz_menu  ORDER BY create_time DESC limit 1
+  </select>
+
+</mapper>

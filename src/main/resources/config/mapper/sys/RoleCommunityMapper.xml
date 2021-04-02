@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.RoleCommunityMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.RoleCommunity" >
+    <result column="role_id" property="roleId" jdbcType="VARCHAR" />
+    <result column="com_id" property="comId" jdbcType="INTEGER" />
+    <result column="com_name" property="comName" jdbcType="VARCHAR"/>
+  </resultMap>
+  <select id="queryRoleCommunityListByRoleId" resultMap="BaseResultMap">
+  	select yz_role_community.com_id,yx_community.com_name from yz_role_community
+	LEFT JOIN yx_community ON yx_community.com_id = yz_role_community.com_id
+	where role_id = #{roleId,jdbcType=VARCHAR}
+  </select>
+  <insert id="insert" parameterType="com.baoming.sys.domain.RoleCommunity" >
+    insert into yz_role_community (role_id, com_id)
+    values (#{roleId,jdbcType=VARCHAR}, #{comId,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.RoleCommunity" >
+    insert into yz_role_community
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="roleId != null" >
+        role_id,
+      </if>
+      <if test="comId != null" >
+        com_id,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="roleId != null" >
+        #{roleId,jdbcType=VARCHAR},
+      </if>
+      <if test="comId != null" >
+        #{comId,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <delete id="deleteByRoleId" parameterType="java.lang.String">
+  	delete from yz_role_community
+    where role_id = #{roleId,jdbcType=VARCHAR}
+  </delete>
+</mapper>

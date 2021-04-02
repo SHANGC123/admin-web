@@ -1,0 +1,817 @@
+/*全局样式 start*/
+
+ul li {
+	list-style: none;
+}
+
+
+/*全局样式 end*/
+
+
+/*服务主页 start*/
+
+.lc_carousel {
+	height: 3.7rem;
+}
+
+.lc_serviceMenuImg {
+	width: 1rem;
+	height: 1rem;
+}
+
+.lc_serviceMenuNav {
+	padding-left: 0rem;
+	padding-top: 0.3rem;
+	overflow: hidden;
+	background: white;
+	margin-top: 0rem;
+	margin-bottom: 0.2rem;
+}
+
+.lc_serviceMenuBlock {
+	float: left;
+	/*margin-right: 0.42rem;*/
+	width: 20%;
+	text-align: center;
+}
+
+.lc_serviceMenuRight {
+	float: right;
+	margin-right: 0.25rem;
+}
+
+.lc_serviceMenuNav>li>p {
+	font-size: 0.24rem;
+	color: #333333;
+	margin-bottom: 0.3rem;
+}
+
+
+/*团购秒杀*/
+
+.lc_serviceSeckill {
+	background: white;
+	padding-top: 0.3rem;
+	overflow: hidden;
+	padding-bottom: 0.1rem;
+}
+
+.lc_serviceTitle {
+	text-align: center;
+	/*padding-bottom: 0.3rem;*/
+}
+
+.lc_serviceSize {
+	font-size: 0.3rem;
+	color: #FFA800;
+	margin: 0rem 0.16rem;
+}
+
+.lc_serviceImg {
+	width: 0.12rem;
+	height: 0.13rem;
+}
+
+.lc_serviceCommodity {
+	overflow: hidden;
+}
+
+.lc_serviceCommodityLeft {
+	float: left;
+	margin-left: 0.3rem;
+}
+
+.lc_serviceCommodityRight {
+	float: left;
+	margin-left: 0.2rem;
+}
+
+.lc_serviceCommodityRight>strong {
+	font-size: 0.28rem;
+	display: block;
+	width: 5.2rem;
+}
+
+.lc_serviceCommoditySize {
+	font-size: 0.24rem !important;
+	color: #B0B0B0;
+	display: block;
+}
+
+.lc_serviceCommodityMoney {
+	margin-top: 0.24rem;
+}
+
+.lc_serviceCommodityMoneySize{
+	margin-top: 0.15rem;
+}
+
+.lc_serviceCommodityMoneySize>strong {
+	font-size: 0.4rem;
+	color: #FFA800;
+}
+
+.lc_serviceCommodityMoneySize>span {
+	font-size: 0.14rem;
+	color: #B0B0B0;
+}
+
+.lc_serviceCommodityMoneyL {
+	float: left;
+}
+
+.lc_serviceCommodityMoneyR {
+	float: right;
+}
+
+.lc_serviceCommodityBtn {
+	background: #FFA800 !important;
+	color: white !important;
+	margin-top: 0.1rem;
+}
+
+.lc_progress {
+	width: 1.6rem !important;
+	height: 0.1rem !important;
+}
+
+.lc_serviceCommodityTimeL {
+	margin-left: 0.3rem;
+	float: left;
+}
+
+.lc_progressSize {
+	display: inline-block;
+	font-size: 0.2rem;
+	color: #333333;
+	position: relative;
+	top: -0.15rem;
+	left: 0.1rem;
+}
+
+#demo1 {
+	display: inline-block;
+	padding-top: 0.28rem;
+}
+
+.lc_serviceCommodityTimeR {
+	float: right;
+	margin-right: 0.2rem;
+	margin-top: 0.1rem;
+}
+
+.lc_serviceOver {
+	font-size: 0.24rem;
+	color: #B0B0B0;
+}
+
+.lc_serviceOverTime span {
+	display: inline-block;
+	width: 0.4rem;
+	height: 0.3rem;
+	border: 1px solid #B0B0B0;
+	border-radius: 0.05rem;
+	font-size: 0.24rem;
+	line-height: 0.3rem;
+	text-align: center;
+}
+
+.lc_serviceOverTime {
+	color: #FFA800;
+	display: inline-block;
+}
+
+.lc_serviceCommodityMoneyYj{
+	text-decoration:line-through;
+}
+/*商超优惠*/
+
+.lc_serviceSale {
+	background: white;
+	overflow: hidden;
+	margin-top: 0.2rem;
+	padding-top: 0.3rem;
+}
+
+.lc_serviceWire>span {
+	border-bottom: 1px solid #333333;
+	width: 0.3rem;
+	display: inline-block;
+	margin-bottom: 0.1rem;
+}
+
+.lc_serviceSaleSize {
+	font-size: 0.3rem;
+	color: #333333;
+	margin: 0rem 0.16rem;
+}
+
+.lc_serviceSaleShow {
+	border-bottom: 0px !important;
+	padding-left: 0.2rem;
+	padding-right: 0rem !important;
+}
+
+.lc_serviceSaleImg {
+	height: 2rem;
+	width: 3.5rem;
+}
+
+.lc_serviceSaleImgSize {
+	position: relative;
+	top: -0.2rem;
+}
+
+
+/*选项卡*/
+
+.green-ball {
+	width: 10px;
+	height: 10px;
+	background-color: #FF0055;
+	border-radius: 50%;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.block-style {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.control-item-inline {
+	width: 20%;
+	display: inline-block;
+	float: left;
+}
+
+#slider{
+	background: white;
+}
+.lc_serviceIcon{
+	display: block;
+	font-size: 0.5rem;
+}
+.lc_serviceShopL{
+	float: left;
+	padding-left: 0.3rem;
+}
+.lc_serviceShopL>p:nth-child(1){
+	font-size: 0.28rem;
+	margin-bottom: 0;
+	margin-top: 0.15rem;
+}
+.lc_serviceShopL>p:nth-child(2){
+	font-size: 0.24rem;
+}
+.lc_serviceShopR{
+	float: right;
+}
+.lc_serviceShopR>p{
+	text-align: right;
+	padding-right: 0.3rem;
+	font-size: 0.24rem;
+}
+.lc_serviceShopR>p:nth-child(1){
+	margin-bottom: 0;
+	margin-top: 0.15rem;
+}
+.lc_serviceShop{
+	background: white;
+	overflow: hidden;
+	height: 1.2rem;
+	border-bottom: 1px solid #d8d8d8;
+}
+/*服务主页 end*/
+
+/*家电清洗内容 start*/
+
+.lc_appliancesLeft {
+	float: left;
+	padding-left: 0.3rem;
+}
+
+.lc_appliancesRight {
+	float: left;
+	margin-left: 0.2rem;
+}
+
+.lc_appliances {
+	padding: 0.3rem 0rem;
+	margin-top: 0.2rem;
+	background: white;
+	overflow: hidden;
+}
+
+.lc_appliancesRight>strong {
+	font-size: 0.28rem;
+}
+
+.lc_appliancesRight>p {
+	font-size: 0.24rem;
+	margin-bottom: 0px;
+	color: #B0B0B0;
+}
+
+.lc_appliancesMoney>span {
+	font-size: 0.36rem;
+	color: #E61414;
+}
+
+.lc_appliancesMoney {
+	color: #E61414;
+	margin-bottom: 0.08rem !important;
+}
+
+.lc_homeTitleCont>strong{
+	font-size: 0.3rem;
+	color: #333333;
+}
+.lc_homeTitleCont>span{
+	display: inline-block;
+	width: 1.4rem;
+	height: 0.37rem;
+	font-size: 0.18rem;
+	background: #FFA800;
+	text-align: center;
+	line-height: 0.45rem;
+	border-radius: 0.05rem;
+	color: white;
+	margin-left: 0.15rem;
+}
+.lc_homeTitle{
+	background: white;
+	padding-top: 0.3rem;
+	padding-left: 0.3rem;
+	margin-bottom: 0.3rem;
+}
+.lc_homeMoneySize{
+	font-size: 0.24rem;
+	color: #E61414;
+	margin-bottom: 0.3rem !important;
+}
+.lc_homeMoneySize>strong{
+	font-size: 0.36rem;
+}
+.lc_homeNote{
+	width: 6.9rem;
+	height: 0.5rem;
+	background: #f5f5f5;
+	font-size: 0.24rem;
+	color: #B0B0B0;
+	line-height: 0.6rem;
+	margin-bottom: 0.3rem;
+}
+.lc_homeSize{
+	font-size: 0.24rem !important;
+	color: #B0B0B0;
+	padding-bottom: 0.3rem;
+}
+.lc_homeDetailsTitle>span{
+	font-size: 0.24rem;
+	color: #333333;
+}
+.lc_homeDetailsTitle>em{
+	display: inline-block;
+	width: 0.05rem;
+	height: 0.2rem;
+	background: #FFA800;
+	margin-right: 0.16rem;
+}
+.lc_homeDetails{
+	background: white;
+	padding-top: 0.3rem;
+	padding-left: 0.3rem;
+	padding-bottom: 0.3rem;
+}
+
+/*家电清洗内容 end*/
+/*商超优惠详情 start*/
+.lc_discountsCont{
+	background: white;
+	padding-left: 0.3rem;
+}
+.lc_discountsTitle{
+	padding: 0.3rem 0;
+}
+.lc_discountsImg img{
+	width: 100%;
+}
+.lc_discountsImg{
+	padding-right: 0.3rem;
+}
+.lc_discountsTitle>strong{
+	font-size: 0.36rem;
+	color: #333333;
+}
+.lc_discountsTime em{
+	font-style: normal;
+	font-size: 0.24rem;
+	color: #FFA800;
+	margin-left: 0.2rem;
+}
+.lc_discountsTime span{
+	font-size: 0.24rem;
+	color: #666666;
+}
+.lc_discountsTime{
+	padding-bottom: 0.3rem;
+	
+}
+/*商超优惠详情 end*/
+/*团购秒杀 start*/
+.lc_seckillMoney{
+	background: red;
+	overflow: hidden;
+	padding-left: 0.25rem;
+	padding-bottom: 0.2rem;
+}
+.lc_seckillMoneyLeft{
+	float: left;
+	margin-top: 0.35rem;
+}
+
+.lc_seckillMoneyRight{
+	float: right;
+}
+.lc_seckillMoneyNumL{
+	float: left;
+	color: white;
+	margin-right: 0.2rem;
+}
+.lc_seckillMoneyNumL>span{
+	font-size: 0.3rem;
+}
+.lc_seckillMoneyNumL>strong{
+	font-size: 0.6rem;
+}
+.lc_seckillMoneyNumR{
+	float: left;
+}
+.lc_seckillMoneyNumR>p{
+	color: white;
+	font-size: 0.2rem;
+	margin-bottom: 0px;
+	height: 0.2rem;
+}
+.lc_seckillMoneyNumR>p:nth-child(1){
+	text-decoration:line-through;
+	position: relative;
+	top: -0.1rem;
+}
+.lc_seckillActivity>span{
+	font-size: 0.2rem;
+	color: white;
+}
+.lc_seckillActivity{
+	text-align: center;
+}
+.lc_seckillActivityTime>span{
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.4rem;
+	font-size: 0.3rem;
+	color: #333333;
+	background: white;
+	text-align: center;
+	border-radius: 0.05rem;
+}
+.lc_seckillActivityTime{
+	color: white;
+	font-size: 0.28rem;
+	padding-right: 0.3rem;
+}
+.lc_seckillPayL>span{
+	font-size: 0.24rem;
+}
+.lc_seckillPayL>strong{
+	font-size: 0.3rem;
+	color: #E61414;
+}
+.lc_seckillPayL em{
+	font-size: 0.48rem;
+	font-style: normal;
+}
+.lc_seckillPayL{
+	float: left;
+	height: 1rem;
+	line-height: 1rem;
+	margin-left: 0.3rem;
+}
+.lc_seckillPayR{
+	font-size: 0.32rem;
+	width: 2.8rem;
+	height: 1rem;
+	background: #FFA800;
+	float: right;
+	line-height: 1rem;
+	text-align: center;
+	color: white;
+}
+.lc_seckillPay{
+	overflow: hidden;
+}
+.lc_grouponLine{
+	border-bottom: 1px solid #B0B0B0;
+}
+.lc_grouponBtn {
+	background: #4CD964 !important;
+	color: white !important;
+	margin-top: 0.1rem;
+	border: none;
+}
+#demo2 {
+	display: inline-block;
+	padding-top: 0.28rem;
+}
+.lc_grouponR {
+	float: right;
+	margin-right: 0.2rem;
+	margin-top: 0.1rem;
+}
+.lc_grouponR>span{
+	color: #4CD964;
+	font-size: 0.24rem;
+}
+.lc_grouponR>em{
+	color: #4CD964;
+	font-size: 0.24rem;
+	font-style: normal;
+}
+/*团购秒杀 end*/
+/*订单确认页 start*/
+.lc_indentTitle{
+	background: white;
+	height: 1rem;
+	padding: 0rem 0.3rem;
+	line-height: 1rem;
+	margin-bottom: 0.2rem;
+}
+.lc_indentTitleL{
+	float: left;
+	font-size: 0.26rem;
+	color: #666666;
+}
+.lc_indentTitleR{
+	float: right;
+	font-size: 0.26rem;
+	color: #FFA800;
+}
+.lc_indentCont{
+	background: white;
+	overflow: hidden;
+	padding-top: 0.3rem;
+	padding-left: 0.3rem;
+}
+.lc_indentContL{
+	float: left;
+	width: 1.5rem;
+	height: 1.5rem;
+	background: red;
+}
+/*.lc_indentContR{
+	padding-left: 0.2rem;
+}*/
+.lc_indentContLine{
+	border-bottom: 1px solid #d8d8d8;
+	overflow: hidden;
+	padding-bottom: 0.3rem;
+}
+.lc_indentContR>strong{
+	font-size: 0.26rem;
+	margin-left: 0.2rem;
+}
+.lc_indentContMoney{
+	margin-bottom: 0px;
+	margin-top: 0.55rem;
+}
+.lc_indentContMoney>strong{
+	font-size: 0.26rem;
+	color: #E61414;
+	margin-left: 0.2rem;
+}
+.lc_indentContMoney em{
+	font-size: 0.36rem;
+	color: #E61414;
+	font-style: normal;
+}
+.lc_indentContMoney>span{
+	float: right;
+	margin-right: 0.3rem;
+}
+#demo3{
+	font-size: 0.26rem;
+	color: #B0B0B0;
+}
+.lc_indentTimeL{
+	float: left;
+	font-size: 0.26rem;
+	padding-top: 0.25rem;
+	color: #666666;
+}
+.lc_indentTimeR{
+	float: right;
+	position: relative;
+	width: 3rem;
+	height: 1rem;
+}
+.lc_indentTimeR>span{
+	position: absolute;
+	top: 0.2rem;
+	left: 2rem;
+	font-size: 0.4rem;
+	margin-left: 0.1rem;
+	color: #B0B0B0;
+}
+.lc_indentBot{
+	background: white;
+	width: 100%;
+	height: 1rem;
+	position: fixed;
+	bottom: 0px;
+}
+/*订单确认页 end*/
+/*商品详情 start*/
+#readOnly{
+	display: inline-block;
+}
+.lc_shopDetailsSize>strong{
+	font-size: 0.32rem;
+	color: #333333;
+}
+.lc_shopDetailsTitle{
+	padding: 0.3rem;
+	overflow: hidden;
+	background: white;
+}
+.lc_shopDetailsSize>span{
+	display: inline-block;
+	width: 0.6rem;
+	height: 0.3rem;
+	background: #FFA800;
+	font-size: 0.2rem;
+	line-height: 0.4rem;
+	text-align: center;
+	color: #FEFEFE;
+	border-radius: 0.05rem;
+	margin-left: 0.1rem;
+}
+.lc_shopDetailsScore>span{
+	font-size: 0.26rem;
+	color: #666666;
+}
+.lc_shopDetailsScore>em{
+	font-size: 0.26rem;
+	color: #FFA800;
+	font-style: normal;
+}
+.lc_shopDetailsTime{
+	font-size: 0.26rem;
+	color: #666666;
+}
+.lc_shopDetailsTime em{
+	font-style: normal;
+}
+.lc_shopDetailsTitleR{
+	font-size: 0.26rem;
+	color: #666666;
+	float: left;
+	/*margin-top: 0.45rem;*/
+	margin-left: 0.5rem;
+}
+.lc_shopDetailsTitleR em{
+	font-style: normal;
+}
+.lc_shopDetailsTitleL{
+	float: left;
+}
+.lc_shopDetailsTel span{
+	font-size: 0.26rem;
+	color: #333333;
+}
+.lc_shopDetailsTel{
+	/*height: 0.9rem;*/
+	background: white;
+	border-top: 1px solid #D8D8D8;
+	border-bottom: 1px solid #D8D8D8;
+	/*line-height: 0.9rem;*/
+	padding-left: 0.3rem;
+	overflow: hidden;
+}
+.lc_shopDetailsTel>span:nth-child(1){
+	width: 6rem;
+	display: inline-block;
+	margin-top: 0.2rem;
+	/*line-height: 0.4rem;*/
+}
+.lc_shopDetailsTel>span:nth-child(2){
+	float: right;
+	display: inline-block;
+	width: 1.2rem;
+	/*height: 0.5rem;*/
+	text-align: center;
+	line-height: 0.5rem;
+	/*margin-top: 0.2rem;*/
+	color: #FFA800;
+	border-left: 1px solid #D8D8D8;
+	font-size: 0.5rem;
+}
+.lc_shopDetailsTelL{
+	float: left;
+	width: 6rem;
+	padding: 0.2rem 0;
+	padding-right: 0.1rem;
+}
+.lc_shopDetailsTelR{
+	float: left;
+	width: 1.2rem;
+	/*height: 100%;*/
+	text-align: center;
+	border-left: 1px solid #D8D8D8;
+	margin-top: 3%;
+}
+.lc_shopDetailsLabel{
+	background: white;
+	padding: 0.3rem;
+}
+.lc_shopLabelNull{
+	display: inline-block;
+	border-radius: 0.3rem;
+	height: 0.6rem;
+	line-height: 0.6rem;
+	border: 1px solid #FFA800;
+	padding-left: 0.2rem;
+	padding-right: 0.2rem;
+	margin-top: 0.2rem;
+	color: #FFA800;
+	font-size: 0.24rem;
+}
+/*.lc_shopLabelSolid{
+	display: inline-block;
+	border-radius: 0.3rem;
+	height: 0.6rem;
+	line-height: 0.6rem;
+	padding-left: 0.2rem;
+	padding-right: 0.2rem;
+	border: 1px solid #FFA800;
+	margin-top: 0.2rem;
+	color: #FFFFFF;
+	font-size: 0.24rem;
+	background: #FFA800;
+}*/
+/*商品详情 end*/
+/*房屋租赁 start*/
+.lc_houseCont{
+	padding: 0.3rem 0;
+}
+.lc_houseText{
+	height: 5rem;
+}
+.lc_houseInput{
+	position:relative;
+}
+.lc_houseSize{
+	position: absolute;
+	right: 0.2rem;
+	bottom: 0.2rem;
+}
+.lc_houseNote span{
+	font-size: 0.24rem;
+	color: #B0B0B0;
+}
+.lc_houseNote{
+	margin-bottom: 0.3rem;
+}
+.lc_houseBox{
+	padding: 0 0.3rem;
+}
+.lc_indentShopR{
+	float: right;
+	margin-top: 0.1rem;
+	line-height: 0.8rem;
+	margin-right: 0.3rem;
+}
+.lc_indentShopSizeL{
+	float: left;
+	font-size: 0.26rem;
+	margin-right: 0.2rem;
+}
+.lc_indentShopSizeR{
+	float: right;
+}
+.lc_indentShopTimeL{
+	float: left;
+	font-size: 0.26rem;
+	padding-top: 0.25rem;
+	color: #666666;
+}
+.lc_indentShopTime{
+	overflow: hidden;
+	height: 1rem;
+}
+/*房屋租赁 end*/
+
+
+
+
+

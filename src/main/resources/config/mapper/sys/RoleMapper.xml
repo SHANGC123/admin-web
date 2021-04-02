@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.RoleMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.Role" >
+    <id column="role_id" property="roleId" jdbcType="VARCHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="des" property="des" jdbcType="VARCHAR" />
+    <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+    <result column="baoming_type" property="baomingType" jdbcType="INTEGER" />
+    <result column="roleCount" property="roleCount" jdbcType="INTEGER"/>
+  </resultMap>
+  <sql id="Base_Column_List" >
+    role_id, name, des, create_time, baoming_type
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from yz_role
+    where role_id = #{roleId,jdbcType=VARCHAR}
+  </select>
+  <select id="queryRoleList" resultMap="BaseResultMap">
+  	select * from yz_role
+  </select>
+  
+  <select id="queryRoleListByParam" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />, 
+    (SELECT count(1) from yz_manager WHERE yz_manager.role_id = yz_role.role_id) roleCount
+    from yz_role
+    <where>
+    	<if test="roleName != null and roleName.trim() != ''">
+    		yz_role.name like CONCAT('%',#{roleName},'%')
+    	</if>
+    </where>
+    <if test="offset != null and limit != null ">
+     		limit #{offset}, #{limit}
+     </if>
+  </select>
+
+  <select id="queryRoleByComId" resultMap="BaseResultMap" parameterType="java.lang.String">
+    select yr.* FROM yz_role yr WHERE EXISTS(SELECT 1 FROM yz_role_community yrc WHERE yrc.`com_id` = #{comId} AND yrc.`role_id` = yr.`role_id`) and yr.role_id not in ('r1','42c147ce40414b8fb94d4b6ecf82138c','58831bc669374d61909e285a96fa78ef')
+  </select>
+
+
+  <!-- 查询角色使用人数 -->
+  <select id="queryRoleUserNumber" resultType="int">
+  	SELECT count(1) from yz_manager WHERE yz_manager.role_id = #{roleId}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from yz_role
+    where role_id = #{roleId,jdbcType=VARCHAR}
+  </delete>
+  <insert id="insert" parameterType="com.baoming.sys.domain.Role" >
+     insert into yz_role (role_id, name, des,
+      create_time, baoming_type)
+    values (#{roleId,jdbcType=VARCHAR}, #{name,jdbcType=VARCHAR}, #{des,jdbcType=VARCHAR},
+      #{createTime,jdbcType=TIMESTAMP}, #{baomingType,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.Role" >
+    insert into yz_role
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="roleId != null" >
+        role_id,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="des != null" >
+        des,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="baomingType != null" >
+        baoming_type,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="roleId != null" >
+        #{roleId,jdbcType=VARCHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="des != null" >
+        #{des,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="baomingType != null" >
+        #{baomingType,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.baoming.sys.domain.Role" >
+    update yz_role
+    <set >
+      <if test="name != null" >
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="des != null" >
+        des = #{des,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="baomingType != null" >
+        baoming_type = #{baomingType,jdbcType=INTEGER},
+      </if>
+    </set>
+    where role_id = #{roleId,jdbcType=VARCHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.baoming.sys.domain.Role" >
+    update yz_role
+    set name = #{name,jdbcType=VARCHAR},
+      des = #{des,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      baoming_type = #{baomingType,jdbcType=INTEGER}
+    where role_id = #{roleId,jdbcType=VARCHAR}
+  </update>
+</mapper>

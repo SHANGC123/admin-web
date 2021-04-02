@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.baoming.sys.mapper.DictCategoryMapper" >
+  <resultMap id="BaseResultMap" type="com.baoming.sys.domain.DictCategory" >
+    <id column="dc_id" property="dcId" jdbcType="CHAR" />
+    <result column="dc_pid" property="dcPid" jdbcType="CHAR" />
+    <result column="name" property="name" jdbcType="VARCHAR" />
+    <result column="dsc" property="dsc" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Base_Column_List" >
+    dc_id, dc_pid, name, dsc
+  </sql>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.String" >
+    select 
+    <include refid="Base_Column_List" />
+    from yz_dict_category
+    where dc_id = #{dcId,jdbcType=CHAR}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.String" >
+    delete from yz_dict_category
+    where dc_id = #{dcId,jdbcType=CHAR}
+  </delete>
+  <insert id="insert" parameterType="com.baoming.sys.domain.DictCategory" >
+    insert into yz_dict_category (dc_id, dc_pid, name, 
+      dsc)
+    values (#{dcId,jdbcType=CHAR}, #{dcPid,jdbcType=CHAR}, #{name,jdbcType=VARCHAR}, 
+      #{dsc,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.baoming.sys.domain.DictCategory" >
+    insert into yz_dict_category
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="dcId != null" >
+        dc_id,
+      </if>
+      <if test="dcPid != null" >
+        dc_pid,
+      </if>
+      <if test="name != null" >
+        name,
+      </if>
+      <if test="dsc != null" >
+        dsc,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="dcId != null" >
+        #{dcId,jdbcType=CHAR},
+      </if>
+      <if test="dcPid != null" >
+        #{dcPid,jdbcType=CHAR},
+      </if>
+      <if test="name != null" >
+        #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="dsc != null" >
+        #{dsc,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.baoming.sys.domain.DictCategory" >
+    update yz_dict_category
+    <set >
+      <if test="dcPid != null" >
+        dc_pid = #{dcPid,jdbcType=CHAR},
+      </if>
+      <if test="name != null" >
+        name = #{name,jdbcType=VARCHAR},
+      </if>
+      <if test="dsc != null" >
+        dsc = #{dsc,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where dc_id = #{dcId,jdbcType=CHAR}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.baoming.sys.domain.DictCategory" >
+    update yz_dict_category
+    set dc_pid = #{dcPid,jdbcType=CHAR},
+      name = #{name,jdbcType=VARCHAR},
+      dsc = #{dsc,jdbcType=VARCHAR}
+    where dc_id = #{dcId,jdbcType=CHAR}
+  </update>
+
+  <select id="selectDictCategoryForPage" resultMap="BaseResultMap">
+    SELECT dc.*  FROM yz_dict_category dc
+    <if test="offset != null and limit != null ">
+      limit #{offset}, #{limit}
+    </if>
+  </select>
+</mapper>
